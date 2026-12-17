@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Альфа-Банк — Регистрация ИП и ООО + расчётный счёт бесплатно</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #171226;
+    --card-hover: #1f1833;
+    --accent: #8b5cf6;
+    --accent-2: #a78bfa;
+    --accent-glow: rgba(139, 92, 246, 0.35);
+    --alfa-red: #ef3124;
+    /* Рамки заметного фиолетового оттенка — карточки не сливаются с фоном */
+    --border: rgba(167, 139, 250, 0.55);
+    --border-soft: rgba(167, 139, 250, 0.3);
+    --text: #ede9fe;
+    --muted: #a49ec5;
+    --green: #34d399;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at 70% -5%, #1c1333 0%, var(--bg) 50%);
+    color: var(--text); line-height: 1.6; min-height: 100vh;
+  }
+
+  /* ШАПКА */
+  header {
+    background: rgba(15, 12, 22, 0.9); backdrop-filter: blur(8px);
+    padding: 12px 32px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: 26px; display: block; }
+  .brand-name { font-weight: bold; font-size: 20px; color: #fff; }
+  .brand-sub { font-size: 13px; color: var(--muted); }
+
+  /* ВКЛАДКИ */
+  .tabs {
+    position: sticky; top: 63px; z-index: 15;
+    background: rgba(15, 12, 22, 0.88); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    display: flex; justify-content: center; gap: 10px; padding: 12px 32px;
+  }
+  .tab-btn {
+    padding: 10px 28px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border-soft); background: transparent;
+    color: var(--muted); font-size: 15px; font-weight: bold; transition: .2s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+  .tab-btn.active {
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 20px var(--accent-glow);
+  }
+  .tab-page { display: none; }
+  .tab-page.active { display: block; }
+
+  /* ЗАГОЛОВОК — ПО ЦЕНТРУ, ВЫДЕЛЕН */
+  .hero { padding: 48px 32px 10px; text-align: center; }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .badge {
+    display: inline-block; padding: 7px 18px; margin-bottom: 20px;
+    border: 1px solid var(--accent); border-radius: 999px;
+    color: var(--accent-2); font-size: 13px; background: rgba(139,92,246,0.12);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 4.2vw, 52px); font-weight: 800; line-height: 1.18;
+    margin-bottom: 18px;
+    background: linear-gradient(92deg, #e9e4ff 0%, #a78bfa 45%, #7c3aed 75%, #e9e4ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 60px rgba(139,92,246,0.25);
+  }
+  .hero h1 .hl {
+    display: inline-block; padding: 0 14px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff; border-radius: 12px;
+    -webkit-text-fill-color: #fff;
+    box-shadow: 0 8px 40px rgba(139,92,246,0.45);
+  }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 760px; margin: 0 auto; }
+
+  /* СЕТКА */
+  .layout {
+    display: grid; grid-template-columns: 1fr 440px; gap: 28px;
+    padding: 32px; width: 100%;
+  }
+  .content { min-width: 0; }
+  .quiz-panel { position: sticky; top: 122px; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; }
+
+  /* ПОЛНОЦЕННАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(56px) scale(0.94);
+    filter: blur(10px);
+  }
+  .reveal.visible {
+    animation: riseIn .8s cubic-bezier(.22, 1, .36, 1) forwards;
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(56px) scale(0.94); filter: blur(10px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  /* КАРТОЧКИ */
+  .card {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 18px; padding: 30px; margin-bottom: 22px;
+    transition: box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 0 30px var(--accent-glow); }
+  .card h2 { font-size: 22px; margin-bottom: 18px; color: var(--accent-2); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .mini-card {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, rgba(139,92,246,0.12), rgba(139,92,246,0.04) 60%);
+    border: 2px solid var(--border-soft); border-radius: 16px;
+    padding: 26px 24px 24px;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .mini-card:hover { border-color: var(--accent); box-shadow: 0 0 22px var(--accent-glow); transform: translateY(-3px); }
+  .mini-card .bg-icon {
+    position: absolute; right: -14px; top: -14px; opacity: .16;
+    pointer-events: none; transition: opacity .25s, transform .25s;
+    color: var(--accent-2);
+  }
+  .mini-card:hover .bg-icon { opacity: .32; transform: scale(1.08) rotate(-6deg); }
+  .mini-card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
+  .mini-card .key { color: var(--accent-2); font-weight: bold; }
+  .mini-card p { font-size: 15px; color: var(--muted); margin: 0; }
+  .card > p { color: var(--muted); margin-bottom: 14px; }
+
+  .check-list { list-style: none; margin: 10px 0 0; }
+  .check-list li { padding: 7px 0 7px 28px; position: relative; color: var(--muted); font-size: 15px; }
+  .check-list li::before { content: "✦"; position: absolute; left: 4px; color: var(--accent-2); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #6d28d9);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 17px; color: #fff; margin-bottom: 10px;
+  }
+
+  /* Таблица сравнения в справочнике */
+  .compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .compare th, .compare td { padding: 12px 14px; border: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+  .compare th { color: var(--accent-2); background: rgba(139,92,246,0.12); font-size: 14px; }
+  .compare td { color: var(--muted); }
+  .compare td:first-child { color: var(--text); font-weight: bold; }
+
+  /* КВИЗ */
+  .quiz-card {
+    background: var(--card); border: 2px solid var(--accent);
+    border-radius: 18px; padding: 28px;
+    box-shadow: 0 0 30px rgba(139,92,246,0.18);
+  }
+  .quiz-title { font-size: 19px; color: var(--accent-2); margin-bottom: 4px; }
+  .quiz-progress { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .progress-bar { height: 5px; background: rgba(167,139,250,0.2); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #7c3aed, #a855f7); transition: width .4s; }
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; animation: riseIn .5s cubic-bezier(.22,1,.36,1); }
+  .quiz-question { font-size: 16px; font-weight: bold; margin-bottom: 12px; }
+  .quiz-btn {
+    display: block; width: 100%; text-align: left; padding: 13px 16px;
+    margin-bottom: 8px; border: 1px solid var(--border-soft); border-radius: 12px;
+    background: var(--card-hover); color: var(--text); font-size: 15px;
+    cursor: pointer; transition: 0.15s;
+  }
+  .quiz-btn:hover { border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); transform: translateX(4px); }
+  .form-step input[type="tel"] {
+    width: 100%; padding: 13px 16px; margin-bottom: 12px;
+    border: 1px solid var(--border-soft); border-radius: 12px;
+    font-size: 16px; background: var(--card-hover); color: var(--text);
+  }
+  .form-step input[type="tel"]::placeholder { color: var(--muted); }
+  .form-step label {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px; color: var(--muted); margin-bottom: 12px; cursor: pointer;
+  }
+  .form-step label input[type="checkbox"] { width: auto; margin-top: 3px; }
+  .cta {
+    display: block; width: 100%; padding: 16px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+    transition: 0.15s; box-shadow: 0 4px 24px var(--accent-glow);
+  }
+  .cta:hover { filter: brightness(1.15); }
+  .consent { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; }
+  .consent a { color: var(--accent-2); text-decoration: underline; cursor: pointer; }
+  .error { color: #f472b6; font-size: 13px; display: none; text-align: center; }
+
+  /* МОДАЛЬНЫЕ ОКНА */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(5, 4, 10, 0.78);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(.9) translateY(20px); filter: blur(6px); } to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } }
+  .modal-overlay.open { animation: fadeIn .25s ease; }
+  .modal {
+    background: var(--card); border: 2px solid var(--accent);
+    border-radius: 18px; max-width: 560px; width: 100%;
+    padding: 32px; position: relative;
+    box-shadow: 0 0 60px rgba(139,92,246,0.35);
+    animation: popIn .4s cubic-bezier(.22,1,.36,1);
+  }
+  .modal.policy { max-width: 720px; max-height: 80vh; overflow-y: auto; }
+  .modal h3 { font-size: 20px; color: var(--accent-2); margin-bottom: 14px; padding-right: 40px; }
+  .modal .close-btn {
+    position: absolute; top: 16px; right: 16px; width: 34px; height: 34px;
+    border: 1px solid var(--border-soft); border-radius: 50%; background: var(--card-hover);
+    color: var(--muted); font-size: 16px; cursor: pointer; transition: .15s;
+  }
+  .modal .close-btn:hover { color: #fff; border-color: var(--accent); }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .modal h4 { font-size: 15px; color: var(--text); margin: 16px 0 6px; }
+  .modal ul { margin: 6px 0 10px 20px; font-size: 14px; color: var(--muted); }
+  .modal li { margin-bottom: 4px; }
+  .success-box { text-align: center; }
+  .success-icon {
+    width: 72px; height: 72px; margin: 6px auto 18px; border-radius: 50%;
+    background: rgba(52,211,153,0.12); border: 2px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success-box h3 { color: var(--green); padding-right: 0; }
+  .success-box p { font-size: 15px; }
+  .success-box .cta { margin-top: 12px; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 13px;
+    padding: 28px 32px; border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent-2); text-decoration: underline; cursor: pointer; }
+
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; padding: 20px; }
+    .quiz-panel { position: static; max-height: none; order: -1; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .tabs { top: 60px; }
+  }
+  @media (max-width: 640px) {
+    .grid, .grid-2, .steps { grid-template-columns: 1fr; }
+    .hero { padding: 30px 20px 4px; }
+    .layout { padding: 16px; }
+    .tabs { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Библиотека SVG-иконок -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ic-money" viewBox="0 0 24 24"><path d="M2 6h20v12H2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-online" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11h6M9 14.5h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-bank" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v2H3zM5 11v7M9.5 11v7M14.5 11v7M19 11v7M3 20h18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 6h6M9 11h2M13 11h2M9 15h2M13 15h2M9 19h6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 9v12M3 13h18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-cashback" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v10M15.5 9.5c-.7-1-1.9-1.5-3.5-1.5-1.8 0-3 .9-3 2s1.2 2 3 2 3 .9 3 2-1.2 2-3 2c-1.6 0-2.8-.5-3.5-1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-handshake" viewBox="0 0 24 24"><path d="M2 9l4-3 5 1 4-1 5 3-4 8-3-2h-4l-3 2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-app" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 18.5h2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-protect" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12l2.5 2.5L15.5 9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7" y="6" width="10" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 15h8M8 18h5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ic-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 21h8V9l-8-4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h1.5M7 13h1.5M15 12h2M15 16h2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="brand">
+    <!-- Настоящий логотип Альфа-Банка (официальный SVG с Wikimedia Commons) -->
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alfa_Bank_RU_logo.svg"
+         alt="Логотип Альфа-Банка"
+         onerror="this.outerHTML='<svg width=&quot;30&quot; height=&quot;30&quot; viewBox=&quot;0 0 34 34&quot;><rect width=&quot;34&quot; height=&quot;34&quot; rx=&quot;7&quot; fill=&quot;#ef3124&quot;/><path d=&quot;M9 25 L17 8 L25 25 H21.2 L17 15.5 L12.8 25 Z&quot; fill=&quot;#fff&quot;/></svg>'">
+    <div>
+      <div class="brand-name">Альфа-Банк</div>
+      <div class="brand-sub">Регистрация бизнеса и расчётный счёт</div>
+    </div>
+  </div>
+  <div class="brand-sub">Работаем по всей России</div>
+</header>
+
+<!-- ВКЛАДКИ -->
+<nav class="tabs">
+  <button class="tab-btn active" id="tabBtnOffer" onclick="switchTab('offer')">Условия регистрации</button>
+  <button class="tab-btn" id="tabBtnGuide" onclick="switchTab('guide')">Справочник: ИП, ООО и бизнес</button>
+</nav>
+
+<!-- ============ ВКЛАДКА 1: ОФФЕР ============ -->
+<div class="tab-page active" id="page-offer">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">Бесплатно — без госпошлины и оплаты электронной подписи</div>
+      <h1>Зарегистрируйте ИП или ООО <span class="hl">полностью онлайн</span></h1>
+      <p>Полный пакет документов, бесплатное открытие расчётного счёта и 300 000 ₽ бонусов на развитие — всё удалённо, без юриста и визитов в налоговую.</p>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <main class="content">
+
+      <section class="card reveal">
+        <h2>Что вы получаете</h2>
+        <div class="grid">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-money"/></svg>
+            <h3><span class="key">Бесплатно</span></h3>
+            <p>Без госпошлины и оплаты за электронную подпись.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-online"/></svg>
+            <h3><span class="key">Полностью онлайн</span></h3>
+            <p>Всё удалённо: подпись и отправка документов в ФНС. Юрист не потребуется.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-doc"/></svg>
+            <h3><span class="key">Сделаем всё сами</span></h3>
+            <p>Полный пакет документов для регистрации ИП.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-bank"/></svg>
+            <h3><span class="key">Расчётный счёт</span></h3>
+            <p>Бесплатно откроем расчётный счёт.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-calc"/></svg>
+            <h3><span class="key">Бухгалтерия</span></h3>
+            <p>Бесплатная бухгалтерия для вашего бизнеса.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-gift"/></svg>
+            <h3><span class="key">300 000 ₽ бонусов</span></h3>
+            <p>Подарки от партнёров Альфа-Банка после открытия счёта.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Условия по расчётному счёту</h2>
+        <div class="grid">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-clock"/></svg>
+            <h3><span class="key">Круглосуточные платежи</span></h3>
+            <p>Отправляйте платежи партнёрам в любое время суток.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-cashback"/></svg>
+            <h3><span class="key">До 5% кэшбэк</span></h3>
+            <p>За бизнес-расходы по карте.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-handshake"/></svg>
+            <h3><span class="key">Платим деньги</span></h3>
+            <p>Вознаграждение за любые действия по счёту.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Бесплатные сервисы для бизнеса</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <svg class="bg-icon" width="80" height="80"><use href="#ic-app"/></svg>
+            <h3><span class="key">Интернет-Банк и приложение</span></h3>
+            <p>Управляйте бизнесом с любого устройства: следите за оборотом, платите партнёрам, выставляйте счета на оплату, получайте выписки и проверяйте надёжность контрагентов.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="80" height="80"><use href="#ic-calc"/></svg>
+            <h3><span class="key">Онлайн-бухгалтерия</span></h3>
+            <p>Расчёт налогов и взносов без бухгалтера. Отдельный счёт для налоговых накоплений + до 3% на остаток. Создание и отправка платежей за несколько секунд.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="80" height="80"><use href="#ic-terminal"/></svg>
+            <h3><span class="key">Торговый эквайринг</span></h3>
+            <p>Бесплатная аренда терминалов, работа с основными платёжными системами, зачисление денег на счёт сразу или на следующий рабочий день.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="80" height="80"><use href="#ic-protect"/></svg>
+            <h3><span class="key">Индикатор риска</span></h3>
+            <p>Сервис, который поможет не попасть под блокировку интернет-банка или отказ в операции по 115-ФЗ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Документы, которые банк подготовит сам</h2>
+        <p>Весь пакет формируется автоматически и <span style="color:var(--accent-2); font-weight:bold;">совершенно бесплатно</span>. Нужно лишь заполнить анкету с помощью паспорта. Документы можно скачать или отправить себе на эл. почту.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3>Для регистрации ИП</h3>
+            <ul class="check-list">
+              <li>Заявление по форме Р21001</li>
+              <li>Уведомление о применении УСН</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h3>Для регистрации ООО</h3>
+            <ul class="check-list">
+              <li>Заявление по форме Р11001</li>
+              <li>Устав компании</li>
+              <li>Уведомление о применении УСН</li>
+              <li>Решение единственного учредителя</li>
+              <li>Инструкция по дальнейшим шагам</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Как это работает</h2>
+        <div class="steps">
+          <div>
+            <div class="step-num">1</div>
+            <h3>Заполните анкету</h3>
+            <p>Понадобится только паспорт.</p>
+          </div>
+          <div>
+            <div class="step-num">2</div>
+            <h3>Получите документы</h3>
+            <p>Пакет формируется автоматически: скачайте или отправьте себе на почту.</p>
+          </div>
+          <div>
+            <div class="step-num">3</div>
+            <h3>Подайте в ФНС и откройте счёт</h3>
+            <p>Отправка в налоговую — онлайн. Расчётный счёт откроем бесплатно.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- КВИЗ -->
+    <aside class="quiz-panel">
+      <div class="quiz-card">
+        <div class="quiz-step active" id="step1">
+          <div class="quiz-title">Подберём условия за 1 минуту</div>
+          <div class="quiz-progress">Шаг 1 из 4</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar1"></div></div>
+          <div class="quiz-question">Какой бизнес хотите зарегистрировать?</div>
+          <button class="quiz-btn" onclick="nextStep(1, 'ИП')">ИП — индивидуальный предприниматель</button>
+          <button class="quiz-btn" onclick="nextStep(1, 'ООО')">ООО — общество с ограниченной ответственностью</button>
+          <button class="quiz-btn" onclick="nextStep(1, 'Самозанятость')">Самозанятость (НПД)</button>
+          <button class="quiz-btn" onclick="nextStep(1, 'Пока не определился')">Пока не определился — нужна консультация</button>
+        </div>
+
+        <div class="quiz-step" id="step2">
+          <div class="quiz-title">Подберём условия за 1 минуту</div>
+          <div class="quiz-progress">Шаг 2 из 4</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar2"></div></div>
+          <div class="quiz-question">Какой оборот планируете в месяц?</div>
+          <button class="quiz-btn" onclick="nextStep(2, 'До 100 тыс. ₽')">До 100 тыс. ₽ — только начинаю</button>
+          <button class="quiz-btn" onclick="nextStep(2, '100–500 тыс. ₽')">100–500 тыс. ₽</button>
+          <button class="quiz-btn" onclick="nextStep(2, '500 тыс. — 2 млн ₽')">500 тыс. — 2 млн ₽</button>
+          <button class="quiz-btn" onclick="nextStep(2, 'Свыше 2 млн ₽')">Свыше 2 млн ₽</button>
+          <button class="quiz-btn" onclick="nextStep(2, 'Не знаю')">Ещё не знаю точно</button>
+        </div>
+
+        <div class="quiz-step" id="step3">
+          <div class="quiz-title">Подберём условия за 1 минуту</div>
+          <div class="quiz-progress">Шаг 3 из 4</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar3"></div></div>
+          <div class="quiz-question">Как клиенты будут вам платить?</div>
+          <button class="quiz-btn" onclick="nextStep(3, 'Переводы по счёту')">Переводы на расчётный счёт</button>
+          <button class="quiz-btn" onclick="nextStep(3, 'Карты / эквайринг')">Оплата картами — нужен эквайринг</button>
+          <button class="quiz-btn" onclick="nextStep(3, 'Маркетплейсы')">Маркетплейсы (WB, Ozon и др.)</button>
+          <button class="quiz-btn" onclick="nextStep(3, 'Наличные')">Наличные</button>
+          <button class="quiz-btn" onclick="nextStep(3, 'Разное')">По-разному / пока не знаю</button>
+        </div>
+
+        <div class="quiz-step" id="step4">
+          <div class="quiz-title">Подберём условия за 1 минуту</div>
+          <div class="quiz-progress">Шаг 4 из 4</div>
+          <div class="progress-bar"><div class="progress-fill" id="bar4"></div></div>
+          <div class="quiz-question">Сколько сотрудников планируете?</div>
+          <button class="quiz-btn" onclick="nextStep(4, 'Только я')">Только я (без сотрудников)</button>
+          <button class="quiz-btn" onclick="nextStep(4, '1–3 сотрудника')">1–3 сотрудника</button>
+          <button class="quiz-btn" onclick="nextStep(4, '4–10 сотрудников')">4–10 сотрудников</button>
+          <button class="quiz-btn" onclick="nextStep(4, 'Более 10')">Более 10 сотрудников</button>
+        </div>
+
+        <div class="quiz-step form-step" id="step5">
+          <div class="quiz-title">Остался последний шаг</div>
+          <div class="quiz-progress">Получение расчёта</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+          <div class="quiz-question">Куда отправить документы и подобрать тариф?</div>
+          <input type="tel" inputmode="numeric" id="phone" placeholder="+7 (___) ___-__-__">
+          <label>
+            <input type="checkbox" id="consent">
+            Согласен на обработку персональных данных и получение информации о продукте
+          </label>
+          <button class="cta" onclick="submitLead()">Получить документы и открыть счёт</button>
+          <p class="error" id="error">Введите номер полностью (10 цифр после +7) и подтвердите согласие.</p>
+          <p class="consent">Отправляя форму, вы соглашаетесь с <a onclick="openModal('policy')">политикой конфиденциальности</a>.</p>
+        </div>
+
+        <div class="quiz-step success-box" id="step6">
+          <div class="success-icon">
+            <svg width="36" height="36"><path d="M6 19l7 7L27 12" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="color:var(--green)">Заявка принята!</h3>
+          <p>Специалист свяжется с вами в ближайшее время, поможет подготовить документы и бесплатно открыть расчётный счёт.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ============ ВКЛАДКА 2: СПРАВОЧНИК ============ -->
+<div class="tab-page" id="page-guide">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">База знаний для начинающего предпринимателя</div>
+      <h1>Что такое ИП, ООО <span class="hl">и в чём разница</span></h1>
+      <p>Коротко и по делу: формы бизнеса, налогообложение и зачем вообще регистрироваться. Прочитайте — и выбирайте осознанно.</p>
+    </div>
+  </section>
+
+  <div class="layout">
+    <main class="content">
+
+      <section class="card reveal">
+        <h2>Что такое ИП</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-person"/></svg>
+            <h3>Определение</h3>
+            <p><span class="key">ИП</span> (индивидуальный предприниматель) — не отдельная организация, а обычный человек, который официально зарегистрировал право вести бизнес. Он так и остаётся физлицом, но получает возможность легально зарабатывать.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-protect"/></svg>
+            <h3>Ответственность</h3>
+            <p>Важный нюанс: ИП отвечает по обязательствам бизнеса <span class="key">всем своим личным имуществом</span> — машиной, квартирой, вкладами. Это плата за простоту формы.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-money"/></svg>
+            <h3>Деньги свободны</h3>
+            <p>ИП может свободно тратить выручку на личные нужды — деньги на счёте считаются его личными. Никаких дивидендов выводить не нужно.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-person"/></svg>
+            <h3>Кому подходит</h3>
+            <p>Фрилансерам, мастерам, небольшим магазинам, репетиторам, селлерам маркетплейсов. Сотрудников нанимать можно — штат никак не ограничен.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>Что такое ООО</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-building"/></svg>
+            <h3>Определение</h3>
+            <p><span class="key">ООО</span> (общество с ограниченной ответственностью) — полноценное юридическое лицо со своим имуществом, уставом и учредителями. Отдельный «человек» в глазах закона.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-protect"/></svg>
+            <h3>Ответственность</h3>
+            <p>Учредители отвечают по долгам ООО только <span class="key">в пределах вклада в уставный капитал</span> (минимум 10 000 ₽). Личные активы защищены — если не было умышленных нарушений.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-handshake"/></svg>
+            <h3>Кому подходит</h3>
+            <p>Бизнесу с партнёрами, крупным проектам, компаниям с наёмными инвесторами. ООО — единственная форма для привлечения доли в капитале.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-doc"/></svg>
+            <h3>Что сложнее</h3>
+            <p>Прибыль забирают через <span class="key">дивиденды</span> с налогом, отчётность строже, решение принимает собрание участников, а не один человек.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal">
+        <h2>ИП или ООО: сравнение</h2>
+        <table class="compare">
+          <tr><th>Параметр</th><th>ИП</th><th>ООО</th></tr>
+          <tr><td>Статус</td><td>Физическое лицо</td><td>Юридическое лицо</td></tr>
+          <tr><td>Регистрация</td><td>Проще и быстрее</td><td>Нужен устав, решение учредителя</td></tr>
+          <tr><td>Ответственность</td><td>Личным имуществом</td><td>В пределах вклада в уставный капитал</td></tr>
+          <tr><td>Забор прибыли</td><td>Свободно, без налога на перевод себе</td><td>Дивиденды раз в квартал, 13% НДФЛ</td></tr>
+          <tr><td>Сотрудники</td><td>Можно нанимать</td><td>Можно нанимать</td></tr>
+          <tr><td>Партнёры и инвесторы</td><td>Только один владелец</td><td>До 50 участников, доли в капитале</td></tr>
+          <tr><td>Ликвидация</td><td>Просто подать заявление</td><td>Сложнее, требует процедур</td></tr>
+        </table>
+      </section>
+
+      <section class="card reveal">
+        <h2>Самозанятость (НПД): форма для старта</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-person"/></svg>
+            <h3>Кто это</h3>
+            <p>Режим <span class="key">НПД</span> (налог на профессиональный доход) — самый лёгкий способ легализовать доход. Регистрация через приложение «Мой налог» за 10 минут, без заявлений в ФНС.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-money"/></svg>
+            <h3>Ограничения</h3>
+            <p>Лимит дохода — <span class="key">2,4 млн ₽ в год</span>, нельзя нанимать сотрудников по НПД и перепродавать чужие товары. Налог: 4% с физлиц, 6% с юрлиц.</p>
+          </div>
+        </div>
+        <p style="margin-top:12px;">Подходит как «пробный шаг»: начали продавать услуги — проверили спрос, а когда обороты выросли, перешли в ИП без потери истории.</p>
+      </section>
+
+      <section class="card reveal">
+        <h2>Что такое УСН</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-calc"/></svg>
+            <h3>Ставка 6%</h3>
+            <p>«УСН Доходы»: платите <span class="key">6% с полученного дохода</span>. Подходит бизнесу с небольшими расходами — консультации, фриланс, услуги.</p>
+          </div>
+          <div class="mini-card">
+            <svg class="bg-icon" width="72" height="72"><use href="#ic-book"/></svg>
+            <h3>Ставка 15%</h3>
+            <p>«УСН Доходы минус расходы»: платите <span class="key">15% с разницы</span> между доходами и подтверждёнными расходами. Выгодно торговле и производству.</p>
+          </div>
+        </div>
+        <p style="margin-top:12px;">Уведомление о переходе на УСН банк приложит к пакету документов бесплатно — подавать отдельно не придётся.</p>
+      </section>
+
+      <section class="card reveal">
+        <h2>Зачем вообще регистрировать бизнес</h2>
+        <ul class="check-list">
+          <li><strong>Легальность.</strong> Предпринимательская деятельность без регистрации — нарушение закона со штрафами. Регистрация снимает вопрос полностью.</li>
+          <li><strong>Расчётный счёт и договоры.</strong> Юрлицам и маркетплейсам нужны реквизиты: счёт, ИНН, ОГРНИП. Без них — никак.</li>
+          <li><strong>Приём платежей.</strong> Эквайринг, интернет-эквайринг, оплата на маркетплейсах — всё это доступно только зарегистрированному бизнесу.</li>
+          <li><strong>Рост и кредиты.</strong> Регистрация открывает доступ к господдержке, грантам, субсидиям и бизнес-кредитам.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <aside class="quiz-panel">
+      <div class="quiz-card">
+        <div class="quiz-title">Уже определились с формой?</div>
+        <div class="quiz-progress">Квиз работает на любой вкладке</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:8%"></div></div>
+        <div class="quiz-question">Какой бизнес хотите зарегистрировать?</div>
+        <button class="quiz-btn" onclick="goToQuizStep(1)">ИП — индивидуальный предприниматель</button>
+        <button class="quiz-btn" onclick="goToQuizStep(1)">ООО — общество с ограниченной ответственностью</button>
+        <button class="quiz-btn" onclick="goToQuizStep(1)">Самозанятость (НПД)</button>
+        <button class="quiz-btn" onclick="goToQuizStep(1)">Пока не определился — нужна консультация</button>
+        <p class="consent" style="margin-top:14px;">Выберите вариант — квиз начнётся отсюда.</p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Альфа-Банк. Информация носит справочный характер и не является публичной офертой.
+  <br><a onclick="openModal('policy')">Политика конфиденциальности</a>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО: заявка принята -->
+<div class="modal-overlay" id="modal-success" onclick="if(event.target===this) closeModal('modal-success')">
+  <div class="modal success-box">
+    <button class="close-btn" onclick="closeModal('modal-success')">✕</button>
+    <div class="success-icon">
+      <svg width="36" height="36"><path d="M6 19l7 7L27 12" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>Заявка принята в работу!</h3>
+    <p>Ваш номер <b id="success-phone"></b> записан. Специалист свяжется с вами в ближайшее время, поможет подготовить документы и бесплатно открыть расчётный счёт.</p>
+    <button class="cta" onclick="closeModal('modal-success')">Хорошо, жду звонка</button>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: политика конфиденциальности -->
+<div class="modal-overlay" id="policy" onclick="if(event.target===this) closeModal('policy')">
+  <div class="modal policy">
+    <button class="close-btn" onclick="closeModal('policy')">✕</button>
+    <h3>Политика конфиденциальности</h3>
+    <h4>1. Общие положения</h4>
+    <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта (далее — «Сайт») в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+    <h4>2. Оператор персональных данных</h4>
+    <p>Оператором обработки персональных данных является АО «Альфа-Банк» (адрес: г. Москва, ул. Татарская, д. 1). Оператор руководствуется законодательством РФ о персональных данных.</p>
+    <h4>3. Состав обрабатываемых данных</h4>
+    <p>При заполнении формы на Сайте передаются следующие данные:</p>
+    <ul>
+      <li>номер телефона;</li>
+      <li>ответы на вопросы анкеты (форма бизнеса, планируемый оборот, способ приёма платежей, число сотрудников);</li>
+      <li>технические данные: IP-адрес, тип браузера и устройства, информация из cookie-файлов.</li>
+    </ul>
+    <h4>4. Цели обработки</h4>
+    <p>Данные обрабатываются исключительно с целью:</p>
+    <ul>
+      <li>обратной связи по заявке: подбор условий расчётно-кассового обслуживания;</li>
+      <li>информирования о банковских продуктах и услугах для бизнеса;</li>
+      <li>улучшения качества работы Сайта и аналитики обращений.</li>
+    </ul>
+    <h4>5. Правовые основания</h4>
+    <p>Обработка осуществляется на основании согласия субъекта персональных данных, выраженного путём проставления отметки в соответствующем поле формы и отправки данных.</p>
+    <h4>6. Сроки обработки и хранения</h4>
+    <p>Данные хранятся не дольше, чем это необходимо для целей обработки, но не более 5 лет с даты последнего обращения, если иной срок не установлен законодательством РФ. По достижении целей обработки данные удаляются или обезличиваются.</p>
+    <h4>7. Передача третьим лицам</h4>
+    <p>Данные не передаются третьим лицам, за исключением случаев, прямо предусмотренных законодательством РФ, а также сервисам, обеспечивающим техническую работу Сайта (хостинг, аналитика), действующим на основании договоров и обязующихся соблюдать конфиденциальность.</p>
+    <h4>8. Права пользователя</h4>
+    <p>Пользователь вправе:</p>
+    <ul>
+      <li>получить информацию об обработке своих данных;</li>
+      <li>потребовать уточнения, блокирования или удаления данных;</li>
+      <li>отозвать согласие на обработку в любой момент, направив обращение оператору.</li>
+    </ul>
+    <h4>9. Меры защиты</h4>
+    <p>Оператор принимает необходимые правовые, организационные и технические меры для защиты данных от неправомерного доступа, уничтожения, изменения и распространения.</p>
+    <h4>10. Изменения политики</h4>
+    <p>Оператор вправе изменять настоящую Политику. Актуальная редакция всегда доступна на Сайте.</p>
+    <button class="cta" onclick="closeModal('policy')" style="margin-top:14px;">Прочитал и согласен</button>
+  </div>
+</div>
+
+<script>
+  const answers = {};
+  const totalSteps = 5;
+
+  /* ===== Переключение вкладок ===== */
+  function switchTab(name) {
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('tabBtnOffer').classList.toggle('active', name === 'offer');
+    document.getElementById('tabBtnGuide').classList.toggle('active', name === 'guide');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // перезапускаем анимацию появления для карточек открывшейся вкладки
+    requestAnimationFrame(() => observeReveals());
+  }
+
+  /* Переход к квизу из справочника */
+  function goToQuizStep(step) {
+    switchTab('offer');
+    setTimeout(() => {
+      document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 350);
+  }
+
+  /* ===== Квиз ===== */
+  function nextStep(step, answer) {
+    answers['step' + step] = answer;
+    document.getElementById('step' + step).classList.remove('active');
+    document.getElementById('step' + (step + 1)).classList.add('active');
+    const bar = document.getElementById('bar' + (step + 1));
+    if (bar) bar.style.width = Math.round((step + 1) / totalSteps * 100) + '%';
+    document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ===== Маска телефона: всегда начинается с +7, максимум 10 цифр после ===== */
+  const phoneInput = document.getElementById('phone');
+
+  phoneInput.addEventListener('focus', () => {
+    if (!phoneInput.value.trim()) phoneInput.value = '+7 ';
+  });
+
+  phoneInput.addEventListener('input', () => {
+    let digits = phoneInput.value.replace(/\D/g, '');
+    // Если пользователь начал с 8 — превращаем в 7
+    if (digits.length > 0 && digits[0] === '8') digits = '7' + digits.slice(1);
+    if (digits.length === 0) { phoneInput.value = '+7 '; return; }
+    if (digits[0] !== '7') digits = '7' + digits;
+    digits = digits.slice(0, 11); // 7 + максимум 10 цифр
+    let out = '+7';
+    if (digits.length > 1) out += ' (' + digits.slice(1, 4);
+    if (digits.length >= 5) out += ') ' + digits.slice(4, 7);
+    if (digits.length >= 8) out += '-' + digits.slice(7, 9);
+    if (digits.length >= 10) out += '-' + digits.slice(9, 11);
+    phoneInput.value = out;
+  });
+
+  function submitLead() {
+    const digits = phoneInput.value.replace(/\D/g, '');
+    const consent = document.getElementById('consent').checked;
+    const error = document.getElementById('error');
+    if (digits.length !== 11 || !consent) {
+      error.style.display = 'block';
+      return;
+    }
+    error.style.display = 'none';
+
+    // TODO: замените на вебхук вашей CRM или сервиса квиза
+    fetch('https://ВАШ_WEBHOOK_URL', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phoneInput.value, ...answers, source: 'alfa_registration_landing' })
+    }).catch(() => {});
+
+    document.getElementById('success-phone').textContent = phoneInput.value;
+    openModal('modal-success');
+  }
+
+  /* ===== Модальные окна ===== */
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+    if (id === 'modal-success') {
+      // возвращаем квиз к шагу 1 после закрытия окна
+      document.getElementById('step5').classList.remove('active');
+      const first = document.getElementById('step1');
+      if (first) { first.classList.add('active'); const b = document.getElementById('bar1'); if (b) b.style.width = '0'; }
+      phoneInput.value = '';
+      document.getElementById('consent').checked = false;
+      Object.keys(answers).forEach(k => delete answers[k]);
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+  });
+
+  /* ===== Анимация появления карточек ===== */
+  const observer = new IntersectionObserver((entries) => {
+    let i = 0;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // каскадная задержка для элементов, появившихся одновременно
+        entry.target.style.animationDelay = (i * 0.12) + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+        i++;
+      }
+    });
+  }, { threshold: 0.12 });
+
+  function observeReveals() {
+    document.querySelectorAll('.tab-page.active .reveal:not(.visible)').forEach(el => observer.observe(el));
+  }
+  observeReveals();
+</script>
+
+</body>
+</html>
